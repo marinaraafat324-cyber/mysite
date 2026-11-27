@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Architekturbüro Benjamin & Partner</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%); /* <--- دي الخلفية الجديدة */
+      color: #333;
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      padding: 20px 30px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    header h1 {
+      font-weight: 900;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      display: flex;
+      flex-direction: column; 
+      align-items: center;    
+      transform: translateZ(0); 
+      text-decoration: none;
+      color: #e0e6ed;
+      font-weight: 600;
+      font-size: 1rem;
+      position: relative; 
+      padding: 5px; 
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    nav a:hover, nav a.active {
+      color: #6d6be6;
+    }
+
+    .language-switcher button {
+      margin-left: 8px;
+      padding: 8px 16px;
+      cursor: pointer;
+      border: none;
+      border-radius: 20px;
+      background: #6d6be6;
+      color: white;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0px 4px 12px rgba(255, 111, 97, 0.4);
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .language-switcher button:hover {
+      background: #6d6be6;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      margin-bottom: 30px;
+      transition: all 0.4s ease;
+    }
+
+    .hero-card.hidden {
+      display: none !important;
+    }
+
+    .hero-avatar img {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #6d6be6;
+      box-shadow: 0 10px 25px rgba(255, 111, 97, 0.3);
+    }
+
+    .hero-info h2 {
+      font-size: 2.2rem;
+      color: #0a1f44;
+      margin-bottom: 8px;
+    }
+
+    .hero-info .title-tag {
+      display: inline-block;
+      background: #eaf2ff;
+      color: #1e3c72;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 15px;
+    }
+
+    .hero-info p {
+      color: #555;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    main {
+      background: white;
+      padding: 40px;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      min-height: 400px;
+      width: 100%;
+    }
+
+    section {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    section.active-section {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2.section-title {
+      color: #0a1f44;
+      font-weight: 800;
+      border-bottom: 3px solid #6d6be6;
+      display: inline-block;
+      margin-bottom: 25px;
+      padding-bottom: 6px;
+      font-size: 1.8rem;
+    }
+
+    ul.services-list {
+      list-style: none;
+      padding-left: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px;
+    }
+
+    ul.services-list li {
+      background: #f8fafc;
+      padding: 16px 20px;
+      border-radius: 12px;
+      border-left: 4px solid #6d6be6;
+      font-weight: 600;
+      color: #334155;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .project-card img,
+    .project-card video {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* تمييز كارد الفيديو إنه قابل للضغط */
+    .project-card.has-video {
+      cursor: pointer;
+      position: relative;
+    }
+
+    /* علامة تشغيل صغيرة فوق الفيديو وهو مقفول */
+    .video-badge {
+      position: absolute;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #6d6be6(255, 111, 97, 0.9);
+      color: white;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      pointer-events: none;
+      transition: transform 0.3s ease;
+    }
+
+    .project-card.has-video:hover .video-badge {
+      transform: translateX(-50%) scale(1.15);
+    }
+
+    /* الخلفية المظلمة عند تكبير الفيديو */
+    .video-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 20, 40, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      padding: 20px;
+      animation: fadeOverlay 0.3s ease;
+    }
+
+    .video-overlay.show {
+      display: flex;
+    }
+
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* الكارد وهو كبير في نص الشاشة */
+    .video-modal-card {
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 720px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      position: relative;
+      transform: scale(0.92);
+      animation: popVideo 0.3s ease forwards;
+    }
+
+    @keyframes popVideo {
+      to { transform: scale(1); }
+    }
+
+    .video-modal-card video {
+      width: 100%;
+      max-height: 450px;
+      background: #000;
+      display: block;
+    }
+
+    .video-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      cursor: pointer;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .video-modal-close:hover {
+      background: #ff6f61;
+    }
+
+    .project-card-body {
+      padding: 20px;
+    }
+
+    .project-card-body h3 {
+      font-size: 1.2rem;
+      color: #0a1f44;
+      margin-bottom: 8px;
+    }
+
+    .project-card-body p {
+      font-size: 0.95rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .contact-info p {
+      margin: 12px 0;
+      font-size: 1.1rem;
+      color: #444;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-info strong {
+      color: #0a1f44;
+      min-width: 120px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      font-size: 0.9rem;
+      color: #a0aec0;
+      margin-top: auto;
+    }
+
+    /* 3D Shapes */
+    .geom-shape {
+      margin-top: 8px; 
+      position: relative;
+      transform-style: preserve-3d;
+      z-index: 1; 
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(10px) scale(0); 
+      transition: visibility 0s 0.4s, opacity 0.4s ease, transform 0.4s ease;
+      pointer-events: none;
+    }
+
+    nav a:hover .geom-shape, nav a.active .geom-shape {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: visibility 0s, opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .cube { width: 35px; height: 35px; animation: spinCube 15s linear infinite; }
+    .cube div { width: 35px; height: 35px; border: 1px solid #df7ae8d2; position: absolute; }
+    .cube .front  { transform: translateZ(17.5px); }
+    .cube .back   { transform: rotateY(180deg) translateZ(17.5px); }
+    .cube .right  { transform: rotateY(90deg) translateZ(17.5px); }
+    .cube .left   { transform: rotateY(-90deg) translateZ(17.5px); }
+    .cube .top    { transform: rotateX(90deg) translateZ(17.5px); }
+    .cube .bottom { transform: rotateX(-90deg) translateZ(17.5px); }
+
+    .octahedron { width: 35px; height: 35px; animation: spinOcta 12s linear infinite; }
+    .octahedron .part {
+      position: absolute;
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 0 17.5px 30px 17.5px;
+      border-color: transparent transparent #e3b3d684 transparent;
+    }
+    .octahedron .top1 { transform: rotateY(0deg) translateZ(8px) rotateX(30deg); }
+    .octahedron .top2 { transform: rotateY(90deg) translateZ(8px) rotateX(30deg); }
+    .octahedron .top3 { transform: rotateY(180deg) translateZ(8px) rotateX(30deg); }
+    .octahedron .top4 { transform: rotateY(270deg) translateZ(8px) rotateX(30deg); }
+
+    .diamond { width: 35px; height: 35px; position: relative; transform-style: preserve-3d; animation: spinDiamond 14s linear infinite; display: inline-block; vertical-align: middle; margin-left: 8px; }
+    .diamond .facet {
+      position: absolute;
+      width: 0; height: 0;
+      border-style: solid;
+      border-width: 0 17.5px 25px 17.5px;
+      border-color: transparent transparent rgba(135, 154, 222, 0.729) transparent;
+      left: 0; top: 0;
+    }
+    .diamond .f1 { transform: rotateY(0deg) translateZ(10px) rotateX(35deg); }
+    .diamond .f2 { transform: rotateY(90deg) translateZ(10px) rotateX(35deg); }
+    .diamond .f3 { transform: rotateY(180deg) translateZ(10px) rotateX(35deg); }
+    .diamond .f4 { transform: rotateY(270deg) translateZ(10px) rotateX(35deg); }
+    .diamond .f5 { transform: rotateY(0deg) translateZ(10px) rotateX(-35deg) rotate(180deg); }
+    .diamond .f6 { transform: rotateY(90deg) translateZ(10px) rotateX(-35deg) rotate(180deg); }
+    .diamond .f7 { transform: rotateY(180deg) translateZ(10px) rotateX(-35deg) rotate(180deg); }
+    .diamond .f8 { transform: rotateY(270deg) translateZ(10px) rotateX(-35deg) rotate(180deg); }
+
+    @keyframes spinDiamond { 
+      0% { transform: rotateX(0) rotateY(0); } 
+      100% { transform: rotateX(360deg) rotateY(360deg); } 
+    }
+    .hex-prism { width: 35px; height: 35px; animation: spinHex 18s linear infinite; }
+    .hex-prism .face { width: 35px; height: 20px; border: 1px solid #ddc33d; position: absolute; }
+    .hex-prism .face1 { transform: rotateY(0deg) translateZ(17.5px); }
+    .hex-prism .face2 { transform: rotateY(60deg) translateZ(17.5px); }
+    .hex-prism .face3 { transform: rotateY(120deg) translateZ(17.5px); }
+    .hex-prism .face4 { transform: rotateY(180deg) translateZ(17.5px); }
+    .hex-prism .face5 { transform: rotateY(240deg) translateZ(17.5px); }
+    .hex-prism .face6 { transform: rotateY(300deg) translateZ(17.5px); }
+
+    @keyframes spinCube { 0% { transform: rotateX(0) rotateY(0); } 100% { transform: rotateX(360deg) rotateY(360deg); } }
+    @keyframes spinOcta { 0% { transform: rotateX(0) rotateY(0); } 100% { transform: rotateX(360deg) rotateY(360deg); } }
+    @keyframes spinPyramid { 0% { transform: rotateY(0) rotateX(0); } 100% { transform: rotateY(360deg) rotateX(360deg); } }
+    @keyframes spinHex { 0% { transform: rotateX(0) rotateY(0); } 100% { transform: rotateX(360deg) rotateY(360deg); } }
+
+    @media (max-width: 768px) {
+      .hero-card { flex-direction: column; text-align: center; gap: 20px; }
+      header { flex-direction: column; gap: 15px; text-align: center; }
+      nav a .geom-shape { display: none; }
+      main { padding: 25px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+
+  <header>
+    <h1 id="title" onclick="resetToHome()">Architekturbüro Benjamin & Partner</h1>
+    <nav>
+      <a onclick="showSection('about')" id="nav-about">
+        About
+        <div class="geom-shape cube" aria-hidden="true">
+          <div class="front"></div><div class="back"></div><div class="right"></div>
+          <div class="left"></div><div class="top"></div><div class="bottom"></div>
+        </div>
+      </a>
+
+      <a onclick="showSection('projects')" id="nav-projects">
+        Projects
+        <div class="geom-shape octahedron" aria-hidden="true">
+          <div class="part top1"></div><div class="part top2"></div>
+          <div class="part top3"></div><div class="part top4"></div>
+        </div>
+      </a>
+
+      <a onclick="showSection('services')" id="nav-services">
+        Services
+        <div class="geom-shape diamond" aria-hidden="true">
+          <div class="facet f1"></div><div class="facet f2"></div>
+          <div class="facet f3"></div><div class="facet f4"></div>
+          <div class="facet f5"></div><div class="facet f6"></div>
+          <div class="facet f7"></div><div class="facet f8"></div>
+        </div>
+      </a>
+
+      <a onclick="showSection('contact')" id="nav-contact">
+        Contact
+        <div class="geom-shape hex-prism" aria-hidden="true">
+          <div class="face face1"></div><div class="face face2"></div>
+          <div class="face face3"></div><div class="face face4"></div>
+          <div class="face face5"></div><div class="face face6"></div>
+        </div>
+      </a>
+    </nav>
+    <div class="language-switcher">
+      <button onclick="switchLang('en')">EN</button>
+      <button onclick="switchLang('de')">DE</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div class="hero-card" id="hero-card">
+    <div class="hero-avatar">
+      <img src="photo_2026-10-30_21-57-01.jpg" alt="Ayoub Benjamin" id="hero-img">
+    </div>
+    <div class="hero-info">
+      <h2 id="hero-name">Ayoub Benjamin</h2>
+      <span class="title-tag" id="hero-title">Architect, Master of Arts, Diplom Ingenieur</span>
+      <p id="hero-desc">Planung & Bauleitung - Specializing in modern architectural design, energy consulting, and urban development in Germany.</p>
+    </div>
+  </div>
+
+  <main>
+    <section id="about" class="active-section">
+      <h2 class="section-title" id="about-title">About Us</h2>
+      <p id="about-text" style="font-size: 1.1rem; line-height: 1.8; color: #475569;">
+        Ayoub Benjamin - Architect, Master of Arts, Diplom Ingenieur, Planung & Bauleitung.
+      </p>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title" id="projects-title">Our Projects</h2>
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <section id="services">
+      <h2 class="section-title" id="services-title">Services</h2>
+      <ul class="services-list" id="services-list"></ul>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title" id="contact-title">Contact Us</h2>
+      <div class="contact-info">
+        <p><strong id="mobile-label">Mobile:</strong> <span id="mobile-text">(+49) 176 7070 8645</span></p>
+        <p><strong id="phone-label">Phone:</strong> <span id="phone-text">(+49) 4363 - 9055143</span></p>
+        <p><strong id="fax-label">Fax:</strong> <span id="fax-text">(+49) 4363 - 9055145</span></p>
+        <p><strong id="email-label">Email:</strong> <a id="email-link" href="mailto:architekt.benjamin@web.de">architekt.benjamin@web.de</a></p>
+        <p><strong id="address-label">Address:</strong> <span id="address-text">Grünbek 39, 23738 Kabelhorst, Germany</span></p>
+        <p><strong id="tax-label">Tax ID:</strong> <span id="tax-text">Steuer Nr. 25/11/60780</span></p>
+        <p><strong id="hours-label">Working hours:</strong> <span id="hours-text">Mon - Fri 10:00 - 18:00 Uhr</span></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="footer-year"></span> Architekturbüro Benjamin & Partner. All rights reserved.
+  </footer>
+
+</div>
+
+<!-- نافذة تكبير الفيديو وتعتيم الخلفية -->
+<div class="video-overlay" id="video-overlay" onclick="closeVideoModal()">
+  <div class="video-modal-card" onclick="event.stopPropagation()">
+    <button class="video-modal-close" onclick="closeVideoModal()" aria-label="Close">&times;</button>
+    <video id="modal-video" controls playsinline></video>
+    <div class="project-card-body">
+      <h3 id="modal-video-title"></h3>
+      <p id="modal-video-desc"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentLang = 'en';
+
+  const content = {
+    en: {
+      title: "Architekturbüro Benjamin & Partner",
+      nav: { about: "About", projects: "Projects", services: "Services", contact: "Contact" },
+      hero: {
+        name: "Ayoub Benjamin",
+        title: "Architect, Master of Arts, Diplom Ingenieur",
+        desc: "Planung & Bauleitung - Specializing in modern architectural design, energy consulting, and urban development in Germany."
+      },
+      about: {
+        title: "About Us",
+        text: "Ayoub Benjamin - Architect, Master of Arts, Diplom Ingenieur, Planung & Bauleitung. With years of expertise in Germany, we deliver sustainable architecture, modern urban planning, and comprehensive construction management."
+      },
+      projects: {
+        title: "Some Projects",
+        items: [
+          {
+            title: "Special single-family house for people with mobility impairments (wheelchair/mobility-accessible)",
+            video: "01_ٍNabq Complex Update .mp4"
+          },
+          {
+            title: "Harbor exclusively for floating houses",
+            img: "photo_2026-10-31_20-57-17.jpg"
+          },
+          {
+            title: "Special single-family house for people with mobility impairments",
+            img: "photo_2026-10-31_20-59-30.jpg"
+          },
+          {
+            title: "Modern extension to an existing house",
+            img: "photo_2026-10-31_21-02-39.jpg"
+          },
+          {
+            title: "Floating house on a concrete pontoon/hull",
+            img: "photo_2026-10-31_20-58-07.jpg"
+          },
+          {
+            title: "Building with 16 apartments/units",
+            img: "photo_2026-11-27_19-30-54.jpg"
+          },
+          {
+            title: " Special single-family house for people with mobility impairments (wheelchair/mobility-accessible)",
+            img: "photo_2026-10-31_20-59-30.jpg"
+          },
+          {
+            title: " Conversion/renovation of a villa in Hamburg",
+            img: "photo_2026-11-13_21-56-41.jpg"
+          },
+          {
+            title: "Adding an extra story to a single-family house to create 2 apartments",
+            img: "photo_2026-11-13_22-03-59.jpg"
+          },
+          {
+            title: "Conversion of a horse stable into a bungalow as a holiday apartment",
+            img: "photo_2026-11-13_21-59-39.jpg"
+          },
+          {
+            title: "Conversion of a former storage room into a bathroom",
+            img: "photo_2026-11-27_21-50-19.jpg"
+          },
+          {
+            title: "New construction of a multi-family house",
+            img: "photo_2026-11-13_22-40-17.jpg"
+          }
+        ]
+      },
+      services: {
+        title: "Our Services",
+        list: [
+          "Building owner energy and material consulting",
+          "Building in existing stock and age-appropriate building",
+          "3D Visualization",
+          "Old building renovation",
+          "Expert and urban planner"
+        ]
+      },
+      contact: {
+        title: "Contact Information",
+        mobileLabel: "Mobile:",
+        mobileText: "(+49) 176 7070 8645",
+        phoneLabel: "Phone:",
+        phoneText: "(+49) 4363 - 9055143",
+        faxLabel: "Fax:",
+        faxText: "(+49) 4363 - 9055145",
+        emailLabel: "Email:",
+        emailText: "architekt.benjamin@web.de",
+        emailHref: "mailto:architekt.benjamin@web.de",
+        addressLabel: "Address:",
+        addressText: "Grünbek 39, 23738 Kabelhorst, Germany",
+        taxLabel: "Tax ID:",
+        taxText: "Steuer Nr. 25/11/60780",
+        hoursLabel: "Working hours:",
+        hoursText: "Mon - Fri 10:00 - 18:00 Uhr"
+      }
+    },
+    de: {
+      title: "Architekturbüro Benjamin & Partner",
+      nav: { about: "Über uns", projects: "Projekte", services: "Dienstleistungen", contact: "Kontakt" },
+      hero: {
+        name: "Ayoub Benjamin",
+        title: "Architekt, Master of Arts, Diplom Ingenieur",
+        desc: "Planung & Bauleitung - Spezialisiert auf modernes architektonisches Design, Energieberatung und Stadtplanung in Deutschland."
+      },
+      about: {
+        title: "Über uns",
+        text: "Ayoub Benjamin - Architekt, Master of Arts, Diplom Ingenieur, Planung & Bauleitung. Mit jahrelanger Erfahrung in Deutschland bieten wir nachhaltige Architektur, moderne Stadtplanung und umfassende Bauleitung."
+      },
+      projects: {
+        title: "Ausgewählte Projekte",
+        items: [
+          {
+            title: "Spezial Einfamilienhaus für gehbehindrten",
+            video: "01_ٍNabq Complex Update .mp4"
+          },
+          {
+            title: "Hafen für nur Schwimmen de Haeuse",
+            img: "photo_2026-10-31_20-57-17.jpg"
+          },
+          {
+            title: "Spezial Einfamilienhaus für gehbehindrten",
+            img: "photo_2026-10-31_20-59-30.jpg"
+          },
+          {
+            title: "moderne Anbau an einem bestehendes Haus",
+            img: "photo_2026-10-31_21-02-39.jpg"
+          },
+          {
+            title: "Schwimmendes haus auf Bonton aus stablbeton wanne",
+            img: "photo_2026-10-31_20-58-07.jpg"
+          },
+          {
+            title: " Haus mit 16 Wohneinheiten ",
+            img: "photo_2026-11-27_19-30-54.jpg"
+          },
+          {
+            title: "Spezial Einfamilienhaus für gehbehindrten",
+            img: "photo_2026-10-31_20-59-30.jpg"
+          },
+          {
+            title: "Umbau ein Villa in Hamburg",
+            img: "photo_2026-11-13_21-56-41.jpg"
+          },
+          {
+            title: "Aufstockung einfamilienhaus zu 2 Wohnungen",
+            img: "photo_2026-11-13_22-03-59.jpg"
+          },
+          {
+            title: "Umbau ein pferdestall zu bungalow als ferienwohnung",
+            img: "photo_2026-11-13_21-59-39.jpg"
+          },
+          {
+            title: "Umbau ein ehmalige lagerraum zu Bad",
+            img: "photo_2026-11-27_21-50-19.jpg"
+          },
+          {
+            title: "Neubau ein Mehrfamilienhaus",
+            img: "photo_2026-11-13_22-40-17.jpg"
+          }
+        ]
+      },
+      services: {
+        title: "Unsere Dienstleistungen",
+        list: [
+          "Bauherren Energie- und Baustoffberatung",
+          "Bauen im Bestand und altersgerechtes Bauen",
+          "3D Visualisierung",
+          "Altbausanierung",
+          "Gutachter und Stadtplaner"
+        ]
+      },
+      contact: {
+        title: "Kontaktinformationen",
+        mobileLabel: "Mobil:",
+        mobileText: "(+49) 176 7070 8645",
+        phoneLabel: "Telefon:",
+        phoneText: "(+49) 4363 - 9055143",
+        faxLabel: "Fax:",
+        faxText: "(+49) 4363 - 9055145",
+        emailLabel: "E-Mail:",
+        emailText: "architekt.benjamin@web.de",
+        emailHref: "mailto:architekt.benjamin@web.de",
+        addressLabel: "Adresse:",
+        addressText: "Grünbek 39, 23738 Kabelhorst, Germany",
+        taxLabel: "Steuer Nr.:",
+        taxText: "25/11/60780",
+        hoursLabel: "Öffnungszeiten:",
+        hoursText: "Mo - Fr 10:00 - 18:00 Uhr"
+      }
+    }
+  };
+
+  function openVideoModal(proj) {
+    const overlay = document.getElementById("video-overlay");
+    const videoEl = document.getElementById("modal-video");
+    const titleEl = document.getElementById("modal-video-title");
+    const descEl = document.getElementById("modal-video-desc");
+
+    videoEl.src = proj.video;
+    titleEl.textContent = proj.title;
+    descEl.textContent = proj.desc;
+
+    overlay.classList.add("show");
+    videoEl.play();
+  }
+
+  function closeVideoModal() {
+    const overlay = document.getElementById("video-overlay");
+    const videoEl = document.getElementById("modal-video");
+
+    videoEl.pause();
+    videoEl.currentTime = 0;
+    videoEl.removeAttribute("src");
+    overlay.classList.remove("show");
+  }
+
+  // قفل الفيديو بزرار Escape في الكيبورد
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeVideoModal();
+  });
+
+  function showSection(sectionId) {
+    const heroCard = document.getElementById("hero-card");
+    if (heroCard) {
+      if (sectionId === 'about') {
+        heroCard.classList.remove("hidden");
+      } else {
+        heroCard.classList.add("hidden");
+      }
+    }
+
+    document.querySelectorAll("main section").forEach(sec => {
+      sec.classList.remove("active-section");
+    });
+
+    document.querySelectorAll("nav a").forEach(a => {
+      a.classList.remove("active");
+    });
+
+    const activeSec = document.getElementById(sectionId);
+    const activeNav = document.getElementById(`nav-${sectionId}`);
+    if (activeSec) activeSec.classList.add("active-section");
+    if (activeNav) activeNav.classList.add("active");
+  }
+
+  function resetToHome() {
+    showSection('about');
+  }
+
+  function switchLang(lang) {
+    currentLang = lang;
+    const data = content[lang];
+
+    document.documentElement.lang = lang;
+    const titleEl = document.getElementById("title");
+    if (titleEl) titleEl.textContent = data.title;
+    
+    const navAbout = document.querySelector('#nav-about');
+    const navProj = document.querySelector('#nav-projects');
+    const navSvc = document.querySelector('#nav-services');
+    const navCont = document.querySelector('#nav-contact');
+
+    if (navAbout && navAbout.firstChild) navAbout.firstChild.textContent = data.nav.about + ' ';
+    if (navProj && navProj.firstChild) navProj.firstChild.textContent = data.nav.projects + ' ';
+    if (navSvc && navSvc.firstChild) navSvc.firstChild.textContent = data.nav.services + ' ';
+    if (navCont && navCont.firstChild) navCont.firstChild.textContent = data.nav.contact + ' ';
+
+    const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+    setTxt("hero-name", data.hero.name);
+    setTxt("hero-title", data.hero.title);
+    setTxt("hero-desc", data.hero.desc);
+    setTxt("about-title", data.about.title);
+    setTxt("about-text", data.about.text);
+    setTxt("projects-title", data.projects.title);
+
+    const projectsGrid = document.getElementById("projects-grid");
+    if (projectsGrid) {
+      projectsGrid.innerHTML = "";
+      data.projects.items.forEach(proj => {
+        const card = document.createElement("div");
+        card.className = "project-card";
+
+        if (proj.video) {
+          card.classList.add("has-video");
+          card.innerHTML = `
+            <div class="video-badge">&#9654;</div>
+            <video src="${proj.video}#t=0.5" muted preload="metadata"></video>
+            <div class="project-card-body">
+              <h3>${proj.title}</h3>
+              <p>${proj.desc}</p>
+            </div>
+          `;
+          card.addEventListener("click", () => openVideoModal(proj));
+        } else {
+          card.innerHTML = `
+            <img src="${proj.img}" alt="${proj.title}">
+            <div class="project-card-body">
+              <h3>${proj.title}</h3>
+              <p>${proj.desc}</p>
+            </div>
+          `;
+        }
+
+        projectsGrid.appendChild(card);
+      });
+    }
+
+    setTxt("services-title", data.services.title);
+    const servicesListEl = document.getElementById("services-list");
+    if (servicesListEl) {
+      servicesListEl.innerHTML = "";
+      data.services.list.forEach((svc) => {
+        const li = document.createElement("li");
+        li.textContent = svc;
+        servicesListEl.appendChild(li);
+      });
+    }
+
+    setTxt("contact-title", data.contact.title);
+    setTxt("mobile-label", data.contact.mobileLabel);
+    setTxt("mobile-text", data.contact.mobileText);
+    setTxt("phone-label", data.contact.phoneLabel);
+    setTxt("phone-text", data.contact.phoneText);
+    setTxt("fax-label", data.contact.faxLabel);
+    setTxt("fax-text", data.contact.faxText);
+    setTxt("email-label", data.contact.emailLabel);
+
+    const emailLink = document.getElementById("email-link");
+    if (emailLink) {
+      emailLink.textContent = data.contact.emailText;
+      emailLink.href = data.contact.emailHref;
+    }
+
+    setTxt("address-label", data.contact.addressLabel);
+    setTxt("address-text", data.contact.addressText);
+    setTxt("tax-label", data.contact.taxLabel);
+    setTxt("tax-text", data.contact.taxText);
+    setTxt("hours-label", data.contact.hoursLabel);
+    setTxt("hours-text", data.contact.hoursText);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    switchLang("en");
+    showSection('about');
+    const yearEl = document.getElementById("footer-year");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+  });
+</script>
+
+</body>
+</html>
